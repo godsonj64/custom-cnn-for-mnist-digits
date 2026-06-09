@@ -1,0 +1,29 @@
+seed: 42
+
+data:
+  root: data
+  train_dir: train
+  val_dir: val
+  image_size: 64
+  grayscale_input: true   # MNIST images are grayscale; converted to 3 channels for the model
+  batch_size: 64
+  num_workers: 2
+
+model:
+  name: mobilenet_v3_small   # options: mobilenet_v3_small | small_cnn
+  num_classes: 10
+  pretrained: true           # only used by mobilenet_v3_small (transfer learning)
+
+train:
+  epochs: 5
+  lr: 0.001
+  weight_decay: 0.0001
+  device: auto               # auto | cpu | cuda
+  output_dir: outputs
+  checkpoint_name: model.pt
+
+export:
+  output_dir: outputs
+  onnx_name: model.onnx
+  pytorch_name: model.pt
+  opset: 17
